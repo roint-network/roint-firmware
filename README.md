@@ -31,11 +31,13 @@ Supported sensors: MQ-135 and MQ-3 (analog output through a 12 kΩ / 20 kΩ divi
    files, about 12 h; the oldest are dropped when full). When the server is reachable
    again the backlog is sent oldest first, before any new reading, so order and
    signatures are preserved. The server accepts buffered uploads up to 24 h old.
-6. **Setup hotspot (0.3).** Hold **BOOT** for 3 s (or lose Wi-Fi for 5 minutes, or boot
-   with no Wi-Fi configured) and the node opens an open Wi-Fi network
+6. **Setup hotspot (0.3).** Hold **BOOT** for 3 s (or boot with no Wi-Fi configured) and
+   the node opens an open Wi-Fi network
    `ROInt-<first 6 of node ID>` with a captive page: pick a network, enter the password,
    save. Only Wi-Fi (and, if never set, the server URL) can be changed there; the key and
    identity can't. The hotspot closes after 10 minutes.
+   Since 0.4.2 it no longer opens by itself when Wi-Fi drops: someone jamming the Wi-Fi
+   could otherwise join it and point the node at their own network.
 
 7. **Sample sessions (0.4).** The reply to a regular upload may carry
    `{"session":{"id","code","baseline_s","exposure_s","recovery_s","interval_ms"}}`. The node
