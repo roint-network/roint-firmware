@@ -4,6 +4,19 @@ All notable changes to the ROInt Node firmware. Versions follow [Semantic Versio
 while the network is on testnet, the major version stays 0. The version a node runs is reported as
 `firmware` in its `identity` reply (for example `0.4.1-node`).
 
+## 0.4.2 (unreleased)
+
+### Security
+
+- Uploads to roint.network (and its subdomains) verify the server's TLS certificate against the
+  pinned Let's Encrypt roots (ISRG Root X1, X2, YE, YR). Before, any certificate was accepted, so a
+  hostile Wi-Fi could pose as the server: it could not forge readings (they are signed on the chip),
+  but it could drop uploads or send fake sample-session requests. Self-hosted HTTPS servers are
+  still accepted without verification; their uploads remain signed.
+- The open setup hotspot no longer opens by itself after 5 minutes without Wi-Fi, so jamming the
+  Wi-Fi can't let a stranger reconfigure the node. Hold BOOT for 3 s to open it (unchanged), or it
+  opens on first boot when no Wi-Fi is set.
+
 ## 0.4.1 (2026-10-31)
 
 - Fixes a crash right after an upload (reset reason `panic` or `wdt`, so the node restarted about
