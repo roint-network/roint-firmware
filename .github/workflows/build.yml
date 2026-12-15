@@ -1,0 +1,32 @@
+# Required check for main: builds the firmware for every board in platformio.ini.
+# The fuller pipeline (secret, dependency and code scans) runs on Woodpecker; see .woodpecker.yaml.
+
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [esp32-node, esp32-s3-node]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ matrix.env }}-${{ hashFiles('platformio.ini') }}
+      - run: pip install -q platformio
+      - run: pio run -e ${{ matrix.env }}
