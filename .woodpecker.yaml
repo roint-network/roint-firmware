@@ -19,9 +19,10 @@ steps:
 
   - name: code-scan
     image: semgrep/semgrep:1.181.0
-    failure: ignore # report-only until the first findings are triaged
     commands:
-      - semgrep scan --config p/default --severity ERROR --error --metrics off --quiet
+      # The image expects code mounted at /src; Woodpecker checks out elsewhere.
+      - unset SEMGREP_IN_DOCKER
+      - semgrep scan --config p/default --severity ERROR --severity WARNING --error --metrics off --quiet
 
   - name: build
     image: python:3.12-slim
