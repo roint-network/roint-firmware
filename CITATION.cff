@@ -4,6 +4,10 @@ message: If you use this work, please cite it as below.
 title: "ROInt Node firmware"
 type: software
 authors:
+  - given-names: "Janak Singh"
+    family-names: "Raikhola"
+    orcid: "https://orcid.org/0009-0000-7974-8107"
+    affiliation: "ROInt (Real-time Olfactory Intelligence Network)"
   - name: "ROInt.network contributors"
     website: "https://roint.network"
 abstract: "Firmware for ROInt electronic-nose nodes on ESP32 and ESP32-S3 with MQ-series gas sensors: device key, signed uploads, offline buffer, and guided sample sessions."
